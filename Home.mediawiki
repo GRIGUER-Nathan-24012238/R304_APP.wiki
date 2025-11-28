@@ -1,0 +1,10 @@
+=R3.05 =
+==TD5 Modèles de Conception==
+
+[[Modèle Comportementale (Stratégie)]]
+
+[[Modèle Structurelle (Objet Composite)]]
+
+
+
+Réalisé par FABRE Alexis, GHEUX Théo, GRIGUER Nathan, UYSUN Ali 
