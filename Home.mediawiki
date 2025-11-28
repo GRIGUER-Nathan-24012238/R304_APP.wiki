@@ -1,10 +1,10 @@
 =R3.05 =
 ==TD5 Modèles de Conception==
 
-[[Modèle Comportementale (Stratégie)]]
+[[Definition des modèles Comportementaux et Structuraux]]
 
-[[Modèle Structurelle (Objet Composite)]]
+==Sources==
+A remplir
 
-
-
+==Crédits==
 Réalisé par FABRE Alexis, GHEUX Théo, GRIGUER Nathan, UYSUN Ali 
