@@ -1,7 +1,40 @@
-=R3.05 =
-==TD5 Modèles de Conception==
+= Wiki des Modèles de Conception (Design Patterns) =
 
-[[Definition des modèles Comportementaux et Structuraux]]
+Bienvenue sur ce wiki dédié aux '''modèles de conception''' (''Design Patterns''), des solutions efficaces permettant de résoudre des problèmes fréquemment rencontrés dans le développement logiciel.  
+Ce wiki présente différentes familles de modèles de conception ('''structural''' et '''comportemental'''), ainsi que des pages détaillées pour chaque modèle étudié (''Objet composite'', ''Stratégie'').
+
+== Familles de modèles de conception ==
+
+Les modèles de conception sont généralement regroupés en trois grandes familles.  
+Dans ce wiki, nous nous concentrons sur les deux suivantes :
+
+=== Modèle structural (Structural Patterns) ===
+
+Un modèle structural décrit la manière dont les éléments d’un système (classes ou objets) sont organisés et reliés entre eux.  
+Il permet de représenter la structure d’un logiciel afin de rendre l’architecture plus claire et modulaire.
+
+'''Exemple :'''  
+Dans un système de fichiers, un dossier peut contenir soit des fichiers simples, soit d’autres sous-dossiers.  
+Le modèle structural permet de représenter cette organisation hiérarchique afin de comprendre comment chaque élément est relié aux autres.  
+Il fournit donc une vision sur l’ensemble de la structure du système, facilitant ainsi sa compréhension et son évolution.
+
+Dans ce wiki, vous trouverez :
+
+* [[Objet Composite]] – Un modèle permettant de traiter de manière uniforme les objets simples et les compositions d’objets.
+
+=== Modèle comportemental (Behavioral Patterns) ===
+
+Un modèle comportemental décrit ce que le système doit faire du point de vue fonctionnel ou dynamique.  
+Il permet de modéliser le fonctionnement d’une partie du système avant sa réalisation afin de mieux comprendre ses actions et ses réactions.
+
+'''Exemple :'''  
+Pour une porte automatique, une des tâches comportementales peut être de détecter un mouvement afin d’activer l’ouverture.  
+Ce type de modèle permet de visualiser clairement les comportements attendus et la manière dont le système doit réagir dans différentes situations.
+
+Dans ce wiki, vous trouverez :
+
+* [[Stratégie]] – Un modèle permettant de définir une famille d’algorithmes interchangeables.
+
 
 ==Sources==
 A remplir
