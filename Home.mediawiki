@@ -37,7 +37,7 @@ Dans ce wiki, vous trouverez :
 
 
 ==Sources==
-A remplir
+* [https://refactoring.guru/fr/design-patterns Refactoring.Guru – Design Patterns]
 
 ==Crédits==
 Réalisé par FABRE Alexis, GHEUX Théo, GRIGUER Nathan, UYSUN Ali 
