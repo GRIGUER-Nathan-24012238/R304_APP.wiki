@@ -1,1 +1,114 @@
-Page test
+= Modèle Composite =
+
+== Introduction ==
+Le '''modèle Composite''' est un patron de conception structurel permettant de représenter des objets sous forme d'''arborescence''.  
+Il permet de manipuler de la même façon des objets simples (feuilles) et des objets composés (nœuds contenant d’autres objets).  
+
+Ce modèle est particulièrement utile lorsque l’application doit gérer une structure hiérarchique complexe : fichiers & dossiers, éléments graphiques, ou encore pièces d’un immeuble.
+
+L’objectif principal est de pouvoir traiter de manière uniforme un objet simple et un groupe d’objets.
+
+== Explication du modèle ==
+
+Le modèle Composite repose sur trois éléments :
+
+=== 1. Component (Composant) ===
+Une interface ou classe abstraite définissant les opérations communes à tous les éléments de la hiérarchie.
+
+=== 2. Leaf (Feuille) ===
+Élément final, indivisible : une pièce, un fichier, un bouton…
+
+=== 3. Composite (Composite) ===
+Objet pouvant contenir d’autres composants (feuilles ou composites).  
+Exemples : un étage de bâtiment, un dossier informatique.
+
+=== Analogie de l’immeuble ===
+Imaginez :
+
+* Un immeuble → contient plusieurs '''étages'''
+* Un étage → contient plusieurs '''pièces'''
+* Une pièce → est une '''feuille'''
+
+Le calcul de la superficie totale se fait comme un '''parcours préfixe''' d’un arbre :  
+on visite un composite, on additionne les superficies de ses enfants, puis on remonte.
+
+Sans ce modèle, programmer ce parcours récursif serait fastidieux.
+
+== Exemple UML ==
+
+<pre>
+           Component
+        +------------------------+
+        | + superficie() : double |
+        +------------------------+
+               /        \
+              /          \
+           Leaf        Composite
+         (Pièce)   (Étage / Immeuble)
+</pre>
+
+== Exemple de code (Java) ==
+
+<syntaxhighlight lang="java">
+// Composant
+abstract class Composant {
+    abstract double superficie();
+}
+
+// Feuille : une pièce
+class Piece extends Composant {
+    private double superficie;
+
+    public Piece(double superficie) {
+        this.superficie = superficie;
+    }
+
+    @Override
+    double superficie() {
+        return superficie;
+    }
+}
+
+// Composite : étage ou immeuble
+class Composite extends Composant {
+    private List<Composant> enfants = new ArrayList<>();
+
+    public void ajouter(Composant c) {
+        enfants.add(c);
+    }
+
+    @Override
+    double superficie() {
+        double total = 0;
+        for (Composant c : enfants) {
+            total += c.superficie(); // récursif
+        }
+        return total;
+    }
+}
+
+// Exemple d'utilisation
+public class Main {
+    public static void main(String[] args) {
+        Composite immeuble = new Composite();
+        Composite etage1 = new Composite();
+        Composite etage2 = new Composite();
+
+        etage1.ajouter(new Piece(20));
+        etage1.ajouter(new Piece(15));
+
+        etage2.ajouter(new Piece(10));
+        etage2.ajouter(new Piece(30));
+
+        immeuble.ajouter(etage1);
+        immeuble.ajouter(etage2);
+
+        System.out.println("Superficie totale = " + immeuble.superficie() + " m²");
+    }
+}
+</syntaxhighlight>
+
+== Conclusion ==
+Le modèle Composite est idéal pour traiter des structures hiérarchiques complexes.  
+Il simplifie considérablement le code et rend possible la gestion uniforme de feuilles et composites grâce à la récursion et au parcours d’arbre.
+
