@@ -1,0 +1,17 @@
+= Modèle Stratégie =
+
+== Introduction ==
+
+
+== Explication du modèle ==
+
+
+
+== Exemple UML ==
+
+
+== Exemple de code (Java) ==
+
+
+
+== Conclusion ==
