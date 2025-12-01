@@ -37,7 +37,7 @@ Sans le modèle Composite, programmer ce type de parcours deviendrait vite compl
 
 == Exemple UML ==
 
-Illustrons l'analogie précédente par un '''diagramme de classes''' afin de bien comprendre les relations entre chaque élément : 
+Illustrons l'analogie précédente par un '''diagramme de classes''' simple afin de bien comprendre les relations entre chaque élément : 
 
 <pre>
                       <<abstract>> Composant
