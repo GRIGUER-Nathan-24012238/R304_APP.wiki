@@ -23,7 +23,7 @@ Un élément final, indivisible : une pièce, un fichier, un bouton…
 === 3. Conteneur ===
 Un élément contenant d’autres composants : un étage, un immeuble, un dossier…
 
-=== Analogie de l’immeuble ===
+== Analogie de l’immeuble ==
 Considérons un immeuble structuré ainsi :
 
 * L’immeuble → contient des '''étages'''
@@ -35,7 +35,7 @@ on additionne la superficie de chaque élément rencontré en parcourant l'arbor
 
 Sans le modèle Composite, programmer ce type de parcours deviendrait vite complexe et répétitif.
 
-== Exemple UML ==
+== Diagramme de classes ==
 
 Illustrons l'analogie précédente par un '''diagramme de classes''' simple afin de bien comprendre les relations entre chaque élément : 
 
