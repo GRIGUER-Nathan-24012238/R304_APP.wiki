@@ -33,7 +33,7 @@ Ce type de modèle permet de visualiser clairement les comportements attendus et
 
 Dans ce wiki, vous trouverez :
 
-* [[Stratégie]] – Un modèle permettant de définir une famille d’algorithmes interchangeables.
+* [[Stratégie]] – Un modèle comportemental permettant de définir une famille d’algorithmes interchangeables.
 
 
 ==Sources==
