@@ -14,13 +14,13 @@ L’objectif du Composite est de simplifier le code en appliquant le même trait
 == Explication du modèle ==
 Le modèle Composite se base sur trois types d’éléments :
 
-=== 1. Composant (Component) ===
+=== 1. Composant ===
 Interface décrivant les opérations communes à tous les éléments.
 
-=== 2. Feuille (Leaf) ===
+=== 2. Feuille ===
 Un élément final, indivisible : une pièce, un fichier, un bouton…
 
-=== 3. Conteneur (Composite) ===
+=== 3. Conteneur ===
 Un élément contenant d’autres composants : un étage, un immeuble, un dossier…
 
 === Analogie de l’immeuble ===
@@ -37,13 +37,13 @@ Sans le modèle Composite, programmer ce type de parcours deviendrait vite compl
 
 == Exemple UML ==
 <pre>
-           Component
+               Composant
         +------------------------+
         | + superficie() : double|
         +------------------------+
                /        \
               /          \
-           Leaf        Composite
+         Feuille       Conteneur
          (Pièce)   (Étage / Immeuble)
 </pre>
 
