@@ -109,28 +109,6 @@ public class Main {
 </pre>
 
 
-/* Utilisation */
-public class Main {
-    public static void main(String[] args) {
-        Composite immeuble = new Composite();
-        Composite etage1 = new Composite();
-        Composite etage2 = new Composite();
-
-        etage1.ajouter(new Piece(20));
-        etage1.ajouter(new Piece(15));
-
-        etage2.ajouter(new Piece(10));
-        etage2.ajouter(new Piece(30));
-
-        immeuble.ajouter(etage1);
-        immeuble.ajouter(etage2);
-
-        System.out.println("Superficie totale = " 
-            + immeuble.superficie() + " m²");
-    }
-}
-</syntaxhighlight>
-
 == Conclusion ==
 Le modèle Composite rend la gestion d’arbres d’objets beaucoup plus simple.  
 Grâce à lui, feuilles et composites sont traités de manière uniforme, ce qui réduit la complexité du code.  
