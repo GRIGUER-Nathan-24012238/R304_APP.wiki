@@ -36,26 +36,42 @@ on additionne la superficie de chaque élément rencontré en descendant dans la
 Sans le modèle Composite, programmer ce type de parcours deviendrait vite complexe et répétitif.
 
 == Exemple UML ==
+
+Illustrons l'analogie précédente par un '''diagramme de classes''' afin de bien comprendre les relations entre chaque élément : 
+
 <pre>
-               Composant
-        +------------------------+
-        | + superficie() : double|
-        +------------------------+
-               /        \
-              /          \
-         Feuille       Conteneur
-         (Pièce)   (Étage / Immeuble)
+                      <<abstract>> Composant
+                     +-----------------------+
+                     | + superficie():double |
+                     +-----------------------+
+                                 ^
+                                 |
+                ----------------------------------------
+                |                                      |
+              Piece                                Composite
+   +------------------------+           +-------------------------------+
+   | - superficie: double   |           | - enfants: List<Composant>    |
+   +------------------------+           +-------------------------------+
+   | + superficie(): double |           | + ajouter(c : Composant):void |
+   +------------------------+           | + superficie():double         |
+                                        +-------------------------------+
 </pre>
 
 == Exemple de code (Java) ==
 
-<pre>
-/* Interface commune */
+Implémentation du '''code Java''' correspondant à une structure composite en suivant le diagramme de classes ci-dessus, avec un exemple d'utilisation : 
+
+```java
+// importations importantes : 
+import java.util.ArrayList;
+import java.util.List;
+
+// Composant : interface commune : 
 abstract class Composant {
     abstract double superficie();
 }
 
-/* Feuille : une pièce */
+// Feuille : une pièce : 
 class Piece extends Composant {
     private double superficie;
 
@@ -69,7 +85,7 @@ class Piece extends Composant {
     }
 }
 
-/* Composite : étage ou immeuble */
+// Composite : étage ou immeuble : 
 class Composite extends Composant {
     private List<Composant> enfants = new ArrayList<>();
 
@@ -81,33 +97,38 @@ class Composite extends Composant {
     double superficie() {
         double total = 0;
         for (Composant c : enfants) {
-            total += c.superficie(); // appel récursif
+            total += c.superficie(); // appel récursif => on réalise un parcours préfixe
         }
         return total;
     }
 }
 
-/* Exemple d'utilisation */
+// Exemple d'utilisation : 
 public class Main {
     public static void main(String[] args) {
+        // Déclarations et instanciations d'objets "Composite" : 
         Composite immeuble = new Composite();
         Composite etage1 = new Composite();
         Composite etage2 = new Composite();
-
+        
+        // Instanciations d'objets "Piece" en les ajoutant à etage1 : 
         etage1.ajouter(new Piece(20));
         etage1.ajouter(new Piece(15));
 
+        // Instanciations d'objets "Piece" en les ajoutant à etage2 : 
         etage2.ajouter(new Piece(10));
         etage2.ajouter(new Piece(30));
-
+        
+        // Ajout des étages à l'immeuble : 
         immeuble.ajouter(etage1);
         immeuble.ajouter(etage2);
 
-        System.out.println("Superficie totale = " + immeuble.superficie() + " m²");
+        // Appel de la méthode superficie() : 
+        System.out.println("Superficie totale = " + immeuble.superficie() + " m²"); // Superficie totale = 75.0 m²
     }
 }
-</pre>
-
+```
+Vous pouvez '''tester''' ce code Java en le copiant dans un fichier '''Main.java''' ! 
 
 == Conclusion ==
 Le modèle Composite rend la gestion d’arbres d’objets beaucoup plus simple.  
