@@ -15,12 +15,12 @@ Il permet de représenter la structure d’un logiciel afin de rendre l’archit
 
 '''Exemple :'''  
 Dans un système de fichiers, un dossier peut contenir soit des fichiers simples, soit d’autres sous-dossiers.  
-Le modèle structural permet de représenter cette organisation hiérarchique afin de comprendre comment chaque élément est relié aux autres.  
+Le modèle structurel permet de représenter cette organisation hiérarchique afin de comprendre comment chaque élément est relié aux autres.  
 Il fournit donc une vision sur l’ensemble de la structure du système, facilitant ainsi sa compréhension et son évolution.
 
 Dans ce wiki, vous trouverez :
 
-* [[Objet Composite]] – Un modèle permettant de traiter de manière uniforme les objets simples et les compositions d’objets.
+* [[Objet Composite]] – Un modèle structurel permettant de traiter de manière uniforme les objets simples et les compositions d’objets.
 
 === Modèles comportementaux (Behavioral Patterns) ===
 
