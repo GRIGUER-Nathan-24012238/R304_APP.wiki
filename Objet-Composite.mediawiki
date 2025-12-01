@@ -49,7 +49,7 @@ Sans le modèle Composite, programmer ce type de parcours deviendrait vite compl
 
 == Exemple de code (Java) ==
 
-<syntaxhighlight lang="java">
+<pre>
 /* Interface commune */
 abstract class Composant {
     abstract double superficie();
@@ -86,6 +86,28 @@ class Composite extends Composant {
         return total;
     }
 }
+
+/* Exemple d'utilisation */
+public class Main {
+    public static void main(String[] args) {
+        Composite immeuble = new Composite();
+        Composite etage1 = new Composite();
+        Composite etage2 = new Composite();
+
+        etage1.ajouter(new Piece(20));
+        etage1.ajouter(new Piece(15));
+
+        etage2.ajouter(new Piece(10));
+        etage2.ajouter(new Piece(30));
+
+        immeuble.ajouter(etage1);
+        immeuble.ajouter(etage2);
+
+        System.out.println("Superficie totale = " + immeuble.superficie() + " m²");
+    }
+}
+</pre>
+
 
 /* Utilisation */
 public class Main {
