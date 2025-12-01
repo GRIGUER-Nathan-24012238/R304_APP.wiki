@@ -40,7 +40,7 @@ Sans le modèle Composite, programmer ce type de parcours deviendrait vite compl
 Illustrons l'analogie précédente par un '''diagramme de classes''' simple afin de bien comprendre les relations entre chaque élément : 
 
 <pre>
-                      <<abstract>> Composant
+                      <<interface>> Composant
                      +-----------------------+
                      | + superficie():double |
                      +-----------------------+
@@ -62,17 +62,17 @@ Illustrons l'analogie précédente par un '''diagramme de classes''' simple afin
 Implémentation du '''code Java''' correspondant à une structure composite en suivant le diagramme de classes ci-dessus, avec un exemple d'utilisation : 
 
 ```java
-// importations importantes : 
+// importations importantes :
 import java.util.ArrayList;
 import java.util.List;
 
-// Composant : interface commune : 
-abstract class Composant {
-    abstract double superficie();
+// Composant : interface commune :
+interface Composant {
+    double superficie();
 }
 
-// Feuille : une pièce : 
-class Piece extends Composant {
+// Feuille : une pièce :
+class Piece implements Composant {
     private double superficie;
 
     public Piece(double superficie) {
@@ -80,13 +80,13 @@ class Piece extends Composant {
     }
 
     @Override
-    double superficie() {
+    public double superficie() {
         return superficie;
     }
 }
 
-// Composite : étage ou immeuble : 
-class Composite extends Composant {
+// Composite : étage ou immeuble :
+class Composite implements Composant {
     private List<Composant> enfants = new ArrayList<>();
 
     public void ajouter(Composant c) {
@@ -94,36 +94,36 @@ class Composite extends Composant {
     }
 
     @Override
-    double superficie() {
+    public double superficie() {
         double total = 0;
         for (Composant c : enfants) {
-            total += c.superficie(); // appel récursif => on réalise un parcours préfixe
+            total += c.superficie(); // appel récursif
         }
         return total;
     }
 }
 
-// Exemple d'utilisation : 
+// Exemple d'utilisation :
 public class Main {
     public static void main(String[] args) {
-        // Déclarations et instanciations d'objets "Composite" : 
+        // Déclarations et instanciations d'objets "Composite" :
         Composite immeuble = new Composite();
         Composite etage1 = new Composite();
         Composite etage2 = new Composite();
-        
-        // Instanciations d'objets "Piece" en les ajoutant à etage1 : 
+
+        // Instanciations d'objets "Piece" en les ajoutant à etage1 :
         etage1.ajouter(new Piece(20));
         etage1.ajouter(new Piece(15));
 
-        // Instanciations d'objets "Piece" en les ajoutant à etage2 : 
+        // Instanciations d'objets "Piece" en les ajoutant à etage2 :
         etage2.ajouter(new Piece(10));
         etage2.ajouter(new Piece(30));
-        
-        // Ajout des étages à l'immeuble : 
+
+        // Ajout des étages à l'immeuble :
         immeuble.ajouter(etage1);
         immeuble.ajouter(etage2);
 
-        // Appel de la méthode superficie() : 
+        // Appel de la méthode superficie() :
         System.out.println("Superficie totale = " + immeuble.superficie() + " m²"); // Superficie totale = 75.0 m²
     }
 }
