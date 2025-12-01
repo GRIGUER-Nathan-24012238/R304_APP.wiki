@@ -8,7 +8,7 @@ Ce wiki présente différentes familles de modèles de conception ('''structural
 Les modèles de conception sont généralement regroupés en trois grandes familles.  
 Dans ce wiki, nous nous concentrons sur les deux suivantes :
 
-=== Modèle structural (Structural Patterns) ===
+=== Modèle structurel (Structural Patterns) ===
 
 Un modèle structural décrit la manière dont les éléments d’un système (classes ou objets) sont organisés et reliés entre eux.  
 Il permet de représenter la structure d’un logiciel afin de rendre l’architecture plus claire et modulaire.
