@@ -30,8 +30,8 @@ Considérons un immeuble structuré ainsi :
 * Un étage → contient plusieurs '''pièces'''
 * Une pièce → est une '''feuille'''
 
-Pour calculer la '''superficie totale''' de l’immeuble, on effectue un parcours de type '''préfixe''' :  
-on additionne la superficie de chaque élément rencontré en descendant dans la hiérarchie.
+Par exemple, pour calculer la '''superficie totale''' de l’immeuble, on effectue un parcours de type '''préfixe''' :  
+on additionne la superficie de chaque élément rencontré en parcourant l'arborescence.
 
 Sans le modèle Composite, programmer ce type de parcours deviendrait vite complexe et répétitif.
 
