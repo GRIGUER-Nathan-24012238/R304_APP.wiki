@@ -1,17 +1,129 @@
 = Modèle Stratégie =
-
 == Introduction ==
-
+Le '''modèle Stratégie''' est un patron de conception comportemental qui permet de définir une famille d'algorithmes, de les encapsuler chacun dans une classe séparée et de les rendre interchangeables.
+Il permet de faire varier l'algorithme utilisé indépendamment des clients qui l'utilisent.
+Ce modèle est particulièrement utile lorsque l’on doit gérer plusieurs variantes d'un même traitement, comme :
+* différents modes de calcul d'itinéraire (route, piéton, vélo)
+* différentes méthodes de paiement (carte, PayPal, cryptomonnaie)
+* différentes méthodes de tri
+L’objectif de la Stratégie est d'éviter les longues structures conditionnelles (`if...else` ou `switch`) dans le code principal.
 
 == Explication du modèle ==
+Le modèle Stratégie se base sur trois types d’éléments :
 
+=== 1. Stratégie (Interface) ===
+Interface commune à toutes les variantes de l'algorithme. Elle déclare la méthode que le contexte utilisera pour exécuter une stratégie.
 
+=== 2. Stratégies Concrètes ===
+Différentes implémentations de l'interface Stratégie. Chaque classe contient une version spécifique de l'algorithme.
 
-== Exemple UML ==
+=== 3. Contexte ===
+L'objet principal qui doit déléguer le travail. Il maintient une référence vers une instance de ''Stratégie'' et communique avec elle uniquement via l'interface. Il ne connaît pas les détails de l'implémentation concrète.
 
+== Analogie avec un Gestionnaire de livraison ==
+Considérons une application de livraison structurée ainsi :
+* Le Gestionnaire de livraison → est le Contexte
+* Le mode de livraison → est la Stratégie
+* La manière dont le colis est envoyé → est le résultat de l’algorithme
+
+Pour expédier un colis, l’utilisateur peut choisir différents modes de livraison :
+* En point relais (le colis est déposé dans un relais partenaire)
+* À domicile (un livreur apporte directement le colis chez le destinataire)
+* En express (traitement prioritaire pour une livraison rapide)
+
+Le Gestionnaire n’a pas besoin de savoir comment la livraison est réellement effectuée.
+Il appelle simplement la méthode livrer() de la stratégie sélectionnée.
+Sans le modèle Stratégie, le code du Gestionnaire contiendrait de multiples conditions complexes pour traiter chaque type de livraison.
+
+== Diagramme de classes ==
+[[ https://github.com/GRIGUER-Nathan-24012238/R304_APP/blob/main/umlStrategie.png ]]
 
 == Exemple de code (Java) ==
+``` java
+// --- Interface Stratégie : Mode de livraison ---
+public interface ModeLivraison {
+    void livrer();
+}
 
+// --- Stratégie : Livraison en point relais ---
+public class LivraisonPointRelais implements ModeLivraison {
 
+    @Override
+    public void livrer() {
+        System.out.println("Mode de livraison : Point relais");
+        System.out.println("→ Le colis sera déposé dans un point relais partenaire.");
+    }
+}
 
-== Conclusion ==
+// --- Stratégie : Livraison à domicile ---
+public class LivraisonDomicile implements ModeLivraison {
+
+    @Override
+    public void livrer() {
+        System.out.println("Mode de livraison : À domicile");
+        System.out.println("→ Le colis sera livré directement au domicile du destinataire.");
+    }
+}
+
+// --- Stratégie : Livraison express ---
+public class LivraisonExpress implements ModeLivraison {
+
+    @Override
+    public void livrer() {
+        System.out.println("Mode de livraison : Express");
+        System.out.println("→ Livraison rapide avec traitement prioritaire.");
+    }
+}
+
+// --- Contexte : Gestionnaire de livraison ---
+public class GestionnaireLivraison {
+
+    private ModeLivraison modeLivraison;
+
+    public void setModeLivraison(ModeLivraison mode) {
+        this.modeLivraison = mode;
+    }
+
+    public void traiterLivraison() {
+        if (modeLivraison == null) {
+            System.out.println("Aucun mode de livraison sélectionné !");
+            return;
+        }
+        modeLivraison.livrer();
+        System.out.println();
+    }
+}
+
+// --- Classe principale ---
+public class Main {
+
+    public static void main(String[] args) {
+
+        GestionnaireLivraison gestionnaire = new GestionnaireLivraison();
+
+        // Livraison en point relais
+        gestionnaire.setModeLivraison(new LivraisonPointRelais());
+        gestionnaire.traiterLivraison();
+
+        // Livraison à domicile
+        gestionnaire.setModeLivraison(new LivraisonDomicile());
+        gestionnaire.traiterLivraison();
+
+        // Livraison express
+        gestionnaire.setModeLivraison(new LivraisonExpress());
+        gestionnaire.traiterLivraison();
+    }
+}
+```
+== Avantages ==
+Permet de changer l'algorithme utilisé à l'intérieur d'un objet au moment de l'exécution (Runtime).
+Isole les détails d'implémentation des algorithmes du code qui les utilise.
+Respecte le principe Ouvert/Fermé : on peut introduire de nouvelles stratégies sans modifier le code du Contexte.
+Remplace l'héritage par la composition, ce qui est souvent plus flexible.
+
+== Inconvénients ==
+Si vous n'avez que quelques algorithmes qui changent rarement, le modèle peut compliquer le code inutilement en créant de nouvelles classes et interfaces.
+Le client doit connaître les différences entre les stratégies pour choisir la bonne.
+
+== Conclusion == 
+Le modèle Stratégie offre une grande flexibilité pour gérer des comportements variables. Grâce à lui, le contexte délègue l'exécution à un objet stratégie interchangeable, rendant le système modulaire et facile à étendre. Il est idéal dès que l’on souhaite permuter différents algorithmes (navigation, tri, rendu graphique, etc.) sans impacter le reste de l'application.
