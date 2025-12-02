@@ -39,23 +39,7 @@ Sans le modèle Composite, programmer ce type de parcours deviendrait vite compl
 
 Illustrons l'analogie précédente par un '''diagramme de classes''' simple afin de bien comprendre les relations entre chaque élément : 
 
-<pre>
-                      <<interface>> Composant
-                     +-----------------------+
-                     | + superficie():double |
-                     +-----------------------+
-                                 ^
-                                 |
-                ----------------------------------------
-                |                                      |
-              Piece                                Composite
-   +------------------------+           +-------------------------------+
-   | - superficie: double   |           | - enfants: List<Composant>    |
-   +------------------------+           +-------------------------------+
-   | + superficie(): double |           | + ajouter(c : Composant):void |
-   +------------------------+           | + superficie():double         |
-                                        +-------------------------------+
-</pre>
+[[https://github.com/GRIGUER-Nathan-24012238/R304_APP/blob/main/images/compositeUML.png]]
 
 == Exemple de code (Java) ==
 
