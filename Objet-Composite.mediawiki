@@ -114,6 +114,16 @@ public class Main {
 ```
 Vous pouvez '''tester''' ce code Java en le copiant dans un fichier '''Main.java''' ! 
 
+== Avantages ==
+
+* Facilite la gestion de structures arborescentes complexes en utilisant le polymorphisme et la récursivité.
+
+* Respecte le principe Ouvert/Fermé : on peut ajouter de nouveaux types d’éléments sans modifier le code existant.
+
+== Inconvénients == 
+
+* Créer une interface commune pour des classes très différentes peut être compliqué, ce qui peut entraîner une généralisation excessive et rendre le code plus difficile à maintenir.
+
 == Conclusion ==
 Le modèle Composite rend la gestion d’arbres d’objets beaucoup plus simple.  
 Grâce à lui, feuilles et composites sont traités de manière uniforme, ce qui réduit la complexité du code.  
