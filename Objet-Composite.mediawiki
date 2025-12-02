@@ -39,7 +39,7 @@ Sans le modèle Composite, programmer ce type de parcours deviendrait vite compl
 
 Illustrons l'analogie précédente par un '''diagramme de classes''' simple afin de bien comprendre les relations entre chaque élément : 
 
-[[https://github.com/GRIGUER-Nathan-24012238/R304_APP/blob/main/images/compositeUML.png]]
+[[https://github.com/GRIGUER-Nathan-24012238/R304_APP/blob/main/images/UMLcomposite.png]]
 
 == Exemple de code (Java) ==
 
