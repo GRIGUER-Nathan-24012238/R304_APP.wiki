@@ -1,13 +1,13 @@
 = Modèle Composite =
 
 == Introduction ==
-Le '''modèle Composite''' est un patron de conception structurel utilisé pour représenter des objets sous forme d'''arborescence''.  
+Le '''modèle Composite''' est un patron de conception structurel utilisé pour représenter des objets sous forme d'arborescence''.  
 Il permet de manipuler de manière uniforme des objets simples (feuilles) et des objets composés (conteneurs).  
 
 Ce modèle est particulièrement utile lorsque l’on doit gérer des structures hiérarchiques comme :  
 * un système de fichiers (dossiers / fichiers)  
 * une interface graphique (composants imbriqués)  
-* un bâtiment composé d’étages et de pièces  
+* etc...
 
 L’objectif du Composite est de simplifier le code en appliquant le même traitement sur un objet simple que sur un objet composé.
 
